@@ -1,0 +1,125 @@
+@model IEnumerable<EventManagementSystem.Controllers.EventReportViewModel>
+
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Event Management Reports</h2>
+
+        <a asp-controller="Reports"
+           asp-action="ExportCsv"
+           class="btn btn-success">
+            Download CSV
+        </a>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="card text-white bg-primary shadow">
+                <div class="card-body">
+                    <h5>Total Events</h5>
+                    <h2>@ViewBag.TotalEvents</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card text-white bg-success shadow">
+                <div class="card-body">
+                    <h5>Published Events</h5>
+                    <h2>@ViewBag.PublishedEvents</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card text-white bg-info shadow">
+                <div class="card-body">
+                    <h5>Total Capacity</h5>
+                    <h2>@ViewBag.TotalCapacity</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card text-white bg-dark shadow">
+                <div class="card-body">
+                    <h5>Total Bookings</h5>
+                    <h2>@ViewBag.TotalBookings</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card text-white bg-warning shadow">
+                <div class="card-body">
+                    <h5>Confirmed Bookings</h5>
+                    <h2>@ViewBag.ConfirmedBookings</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card text-white bg-danger shadow">
+                <div class="card-body">
+                    <h5>Cancelled Bookings</h5>
+                    <h2>@ViewBag.CancelledBookings</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Event-wise Report Table -->
+    <h3 class="mb-3">Event-wise Booking Details</h3>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Event ID</th>
+                    <th>Event Title</th>
+                    <th>Capacity</th>
+                    <th>Available Seats</th>
+                    <th>Total Bookings</th>
+                    <th>Confirmed</th>
+                    <th>Cancelled</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.EventId</td>
+                            <td>@item.EventTitle</td>
+                            <td>@item.Capacity</td>
+                            <td>@item.AvailableSeats</td>
+                            <td>@item.TotalBookings</td>
+                            <td>@item.ConfirmedBookings</td>
+                            <td>@item.CancelledBookings</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center">
+                            No event records found.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+
+</div>

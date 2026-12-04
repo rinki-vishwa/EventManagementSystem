@@ -1,0 +1,72 @@
+@{
+    ViewData["Title"] = "Register for Event";
+
+    var eventItem = ViewBag.EventItem
+        as EventManagementSystem.Models.Event;
+}
+
+<h1>Event Registration</h1>
+
+@if (eventItem != null)
+{
+    <div class="card p-4">
+        <h3>@eventItem.Title</h3>
+
+        <p><strong>Venue:</strong> @eventItem.Venue</p>
+
+        <p>
+            <strong>Event Date:</strong>
+            @eventItem.EventDate.ToString("dd-MM-yyyy hh:mm tt")
+        </p>
+
+        <p>
+            <strong>Available Seats:</strong>
+            @eventItem.AvailableSeats
+        </p>
+
+        <hr />
+
+        <form asp-action="Create" method="post">
+
+            <input type="hidden"
+                   name="eventId"
+                   value="@eventItem.EventId" />
+
+            <div class="mb-3">
+                <label class="form-label">Participant Name</label>
+
+                <input type="text"
+                       name="participantName"
+                       class="form-control"
+                       required
+                       maxlength="100"
+                       placeholder="Enter your full name" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email Address</label>
+
+                <input type="email"
+                       name="participantEmail"
+                       class="form-control"
+                       required
+                       placeholder="Enter your email address" />
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Confirm Registration
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Back
+            </a>
+
+        </form>
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">
+        Event details could not be loaded.
+    </div>
+}

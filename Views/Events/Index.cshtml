@@ -1,0 +1,85 @@
+@model IEnumerable<EventManagementSystem.Models.Event>
+
+@{
+    ViewData["Title"] = "Events";
+}
+
+<h1>Event Management</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Create New Event
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Venue</th>
+            <th>Event Date</th>
+            <th>Capacity</th>
+            <th>Available Seats</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.Venue</td>
+                <td>@item.EventDate.ToString("dd-MM-yyyy hh:mm tt")</td>
+                <td>@item.Capacity</td>
+                <td>@item.AvailableSeats</td>
+
+                <td>
+                    @if (item.IsPublished)
+                    {
+                        <span class="badge bg-success">Published</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">Draft</span>
+                    }
+                </td>
+
+                <td>
+                    <a asp-action="Details"
+                       asp-route-id="@item.EventId"
+                       class="btn btn-info btn-sm">
+                        Details
+                    </a>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@item.EventId"
+                       class="btn btn-primary btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.EventId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+
+                    @if (!item.IsPublished)
+                    {
+                        <form asp-action="Publish"
+                              asp-route-id="@item.EventId"
+                              method="post"
+                              style="display:inline">
+
+                            <button type="submit"
+                                    class="btn btn-success btn-sm">
+                                Publish
+                            </button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

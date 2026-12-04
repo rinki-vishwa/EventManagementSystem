@@ -1,0 +1,62 @@
+@model IEnumerable<EventManagementSystem.Models.Event>
+
+@{
+    ViewData["Title"] = "Available Events";
+}
+
+<h1>Available Events</h1>
+
+<p>Choose an event to register.</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No published events are available right now.
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Event Title</th>
+                <th>Description</th>
+                <th>Venue</th>
+                <th>Event Date</th>
+                <th>Available Seats</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>@item.Description</td>
+                    <td>@item.Venue</td>
+                    <td>@item.EventDate.ToString("dd-MM-yyyy hh:mm tt")</td>
+                    <td>@item.AvailableSeats</td>
+
+                    <td>
+                        @if (item.AvailableSeats > 0)
+                        {
+                            <a asp-controller="Bookings"
+                               asp-action="Create"
+                               asp-route-eventId="@item.EventId"
+                               class="btn btn-primary btn-sm">
+                                Register
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">
+                                Sold Out
+                            </span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

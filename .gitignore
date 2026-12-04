@@ -1,0 +1,26 @@
+@'
+# Build files
+bin/
+obj/
+
+# Visual Studio files
+.vs/
+*.user
+*.suo
+
+# Local configuration and secrets
+appsettings.Development.json
+appsettings.Production.json
+.env
+.env.*
+secrets.json
+*.pfx
+*.key
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+'@ | Set-Content .gitignore

@@ -1,0 +1,85 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-4">
+
+    <h1 class="mb-2">Event Management Dashboard</h1>
+
+    <p class="text-muted mb-4">
+        Overview of events and participant bookings.
+    </p>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card text-white bg-primary shadow">
+                <div class="card-body">
+                    <h5>Total Events</h5>
+                    <h2>@ViewBag.TotalEvents</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-success shadow">
+                <div class="card-body">
+                    <h5>Published Events</h5>
+                    <h2>@ViewBag.PublishedEvents</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-info shadow">
+                <div class="card-body">
+                    <h5>Total Bookings</h5>
+                    <h2>@ViewBag.TotalBookings</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-warning shadow">
+                <div class="card-body">
+                    <h5>Confirmed Bookings</h5>
+                    <h2>@ViewBag.ConfirmedBookings</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-danger shadow">
+                <div class="card-body">
+                    <h5>Cancelled Bookings</h5>
+                    <h2>@ViewBag.CancelledBookings</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-dark shadow">
+                <div class="card-body">
+                    <h5>Available Seats</h5>
+                    <h2>@ViewBag.AvailableSeats</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-4">
+        <a asp-controller="Events"
+           asp-action="Index"
+           class="btn btn-primary">
+            Manage Events
+        </a>
+
+        <a asp-controller="Bookings"
+           asp-action="Index"
+           class="btn btn-success">
+            View Available Events
+        </a>
+    </div>
+
+</div>
