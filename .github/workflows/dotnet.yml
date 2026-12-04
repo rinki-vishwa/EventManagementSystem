@@ -7,7 +7,7 @@ on:
     branches: [ "main" ]
 
 jobs:
-  build:
+  build-and-test:
     runs-on: ubuntu-latest
 
     steps:
@@ -20,7 +20,10 @@ jobs:
           dotnet-version: '11.0.x'
 
       - name: Restore dependencies
-        run: dotnet restore
+        run: dotnet restore EventManagementSystem.csproj
 
-      - name: Build project
-        run: dotnet build --configuration Release --no-restore
+      - name: Build application
+        run: dotnet build EventManagementSystem.csproj --configuration Release --no-restore
+
+      - name: Run unit tests
+        run: dotnet test EventManagementSystem.Tests/EventManagementSystem.Tests.csproj --configuration Release
